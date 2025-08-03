@@ -1,0 +1,150 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #000000, #1A2942, #28b097);
+    color: #fff;
+    /* Texto branco para contraste */
+}
+
+
+/* Seção de Conteúdo */
+.content {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    margin: 40px 20px;
+}
+
+.content-left,
+.content-right {
+    width: 100%;
+    max-width: 500px;
+}
+
+.content-left img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.content-left img:hover {
+    transform: scale(1.05);
+}
+
+.content-right {
+    background-color: black;
+    /* Fundo escuro para a área de cálculo */
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.content-right h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #3effdc;
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-style: normal;
+    align-items: center;
+    text-align: center;
+}
+
+.content-right form {
+    display: flex;
+    flex-direction: column;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+.content-right label {
+    font-size: 1rem;
+    margin-bottom: 5px;
+    color: #ccc;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+.content-right input,
+.content-right select {
+    margin-bottom: 15px;
+    padding: 12px;
+    font-size: 1rem;
+    border: 1px solid #555;
+    border-radius: 5px;
+    background-color: #222;
+    color: #fff;
+    transition: border-color 0.3s;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+.content-right input:focus,
+.content-right select:focus {
+    border-color: #5eebdd;
+    /* Cor do foco */
+    outline: none;
+}
+
+/* Estilos para o Select customizado */
+select {
+    appearance: none;
+    /* Remove o estilo padrão do select */
+    -webkit-appearance: none;
+    /* Para o Safari */
+    -moz-appearance: none;
+    /* Para o Firefox */
+    background-color: #17253b;
+    color: white;
+    padding: 12px;
+    font-size: 1rem;
+    border: 1px solid #3effdc;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+}
+
+select:focus {
+    border-color: #00f2fe;
+    /* Cor do border quando focado */
+    outline: none;
+}
+
+option {
+    background-color: #17253b;
+    color: white;
+    padding: 10px;
+    border: none;
+}
+
+option:hover {
+    background-color: #3effdc;
+    color: #17253b;
+}
+
+.content-right button {
+    padding: 12px;
+    background-color: #111a2b;
+    color: #71ffe5;
+    border: 2px solid #3effdc;
+    border-radius: 20px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+.content-right button:hover {
+    background-color: black;
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #52e1da;
+}

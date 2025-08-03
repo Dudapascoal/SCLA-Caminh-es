@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCLA Caminhões</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/calcular_frete.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <!-- Logo Section -->
+            <div class="logo">
+                <img src="img/SCLA.png" alt="Logo Tênis">
+            </div>
+
+            <!-- Subtítulo da Logo -->
+            <div class="subtitulo-logo">
+                <h1>SCLA <span>Caminhões</span></h1>
+                <p>Fábrica de Caminhões</p>
+            </div>
+
+            <!-- Menu de Navegação -->
+            <div class="menu">
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="quem-somos.html">Quem somos</a></li>
+                        <li><a href="compras.html">Peças</a></li>
+                        <li><a href="calcular_frete.html">Calcular Frete</a></li>
+                        <li><a href="login.html"><i class="fa fa-user"></i></a></li>
+                        <li><a href="carrinho.html"><i class="fa fa-shopping-cart"></i></a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+
+    <br><br><br><br>
+    <!-- Seção de Conteúdo -->
+    <section class="content">
+        <div class="content-left">
+            <img src="Img/capa.jpg" alt="Caminhão de Entrega" class="hover-image">
+        </div>
+
+        <div class="content-right">
+            <h2>Calcule o seu Frete!</h2>
+            <form id="address-form">
+                <label for="cep">CEP</label>
+                <input type="text" id="cep" placeholder="Digite o CEP (xxxxx-xxx)" required maxlength="10"
+                    pattern="\d{5}-\d{3}">
+
+                <label for="address">Endereço</label>
+                <input type="text" id="address" placeholder="Nome da rua, número" required>
+
+                <label for="uf">UF</label>
+                <select id="uf" required>
+                    <option value="">Selecione o estado</option>
+                    <option value="SP">São Paulo</option>
+                    <option value="RJ">Rio de Janeiro</option>
+                    <option value="MG">Minas Gerais</option>
+                    <option value="PR">Paraná</option>
+                    <option value="RS">Rio Grande do Sul</option>
+                    <option value="BA">Bahia</option>
+                    <option value="PE">Pernambuco</option>
+                    <option value="CE">Ceará</option>
+                    <br>
+                </select>
+                <br>
+                <button type="submit">Calcular Frete</button>
+            </form>
+            <div id="result"></div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section about">
+                <h2>Sobre</h2>
+                <p>A SCLA (Fábrica de caminhões) atende mais de 10 países diferentes promovendo a entrega de caminhões
+                    altamente automatizados, com garantias estendidas e de qualidade.</p>
+            </div>
+            <div class="footer-section links">
+                <h2>Links Úteis</h2>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="quem-somos.html">Quem somos</a></li>
+                    <li><a href="compras.html">Peças</a></li>
+                    <li><a href="calcular_frete.html">Calcular Frete</a></li>
+                    <li><a href="carrinho.html">Carrinho</a></li>
+                </ul>
+            </div>
+            <div class="footer-section social">
+                <h2>Redes Sociais</h2>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/"><img src="img/instagram.jpg" alt="Instagram"></a>
+                    <a href="https://br.linkedin.com/?mcid=6821526239111716925&src=go-pa&trk=sem-ga_campid.12619604099_asid.149519181115_crid.725790844702_kw.linkedin_d.c_tid.kwd-148086543_n.g_mt.e_geo.9216076&cid=&gad_source=1&gad_campaignid=12619604099&gbraid=0AAAAABhL5JPFVjQqd8O_7jbgLpekta6y7&gclid=CjwKCAjw56DBBhAkEiwAaFsG-rH-AzF8qBW9n83s0pchYnxtY4U-4tSynl6f8994kU50ZFZCHfqs1hoCLgMQAvD_BwE&gclsrc=aw.ds"><img src="img/linkedin.jpg" alt="GitHub"></a>
+                    <a href="https://www.whatsapp.com/?lang=pt_BR"><img src="img/wtt.jpg" alt="GitHub"></a>
+                    <a href="https://maps.app.goo.gl/D2uzaBE5hAJAMyey7"><img src="img/maps.jpg" alt="GitHub"></a>
+                    <a href="https://br.pinterest.com/"><img src="img/pinterest.jpg" alt="GitHub"></a>
+                </div>
+                <br>
+                <div class="footer-col">
+                    <h3>Newsletter</h3>
+                    <p>Assine nossa newsletter para receber ofertas exclusivas.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Seu Email" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 SCLA / Desenvolvido por Yasmin Ferreira Possiano | O caminho é longo, mas com a gente, você chega
+            mais rápido.
+        </div>
+    </footer>
+
+    <script src="js/calcular_frete.js"></script>
+</body>
+
+</html>

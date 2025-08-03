@@ -1,0 +1,133 @@
+/* Estilos básicos do modal */
+.modal {
+  display: none;
+  /* Oculto por padrão */
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  /* Scroll se necessário */
+  background-color: rgba(0, 0, 50, 0.8);
+  /* Fundo semi-transparente azul escuro */
+}
+
+.modal h2 {
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: normal;
+  color: #3effdc;
+  align-items: center;
+  text-align: center;
+}
+
+/* Conteúdo do modal */
+.modal-content {
+  background-color: black;
+  /* Azul escuro */
+  margin: 10% auto;
+  /* Centralizado vertical e horizontal */
+  padding: 20px 30px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 450px;
+  box-shadow: 0 4px 12px rgba(0, 128, 128, 0.7);
+  position: relative;
+  color: #b0e0e6;
+  /* Texto claro */
+}
+
+
+
+/* Botão fechar (X) */
+.fechar {
+  color: #48c9b0;
+  /* Verde azulado */
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  transition: color 0.3s ease;
+}
+
+.fechar:hover,
+.fechar:focus {
+  color: #1abc9c;
+  /* Verde azulado mais forte no hover */
+}
+
+/* Formulário do modal */
+#form-compra label {
+  display: block;
+  margin-top: 5px;
+  color: #48c9b0;
+  /* Verde azulado */
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: normal;
+  color: white;
+}
+
+#form-compra input,
+#form-compra select {
+  width: 100%;
+  padding: 8px 10px;
+  margin-top: 5px;
+  border: 1px solid #48c9b0;
+  /* Verde azulado */
+  border-radius: 5px;
+  box-sizing: border-box;
+  font-size: 14px;
+  background-color: rgb(80, 80, 80);
+  /* Azul escuro */
+  color: rgb(192, 188, 188);
+  /* Texto claro */
+  font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+#form-compra input::placeholder,
+#form-compra select::placeholder {
+  color: #8fcdc9;
+  font-size: 20px;
+}
+
+#form-compra input,
+#form-compra select {
+  padding: 10px;
+  height: 40px;
+  /* Ajuste conforme necessário */
+}
+
+
+/* Botão de confirmação */
+button[type="submit"] {
+  margin-top: 20px;
+  background-color: #0f1827;
+  /* Verde azulado */
+  color: #3effdc;
+  /* Azul escuro */
+  border: 2px solid #3effdc;
+  padding: 12px;
+  width: 100%;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  border-radius: 20px;
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+
+#form-compra button[type="submit"]:hover {
+  background-color: #36b5a3;
+  /* Verde azulado mais escuro no hover */
+  color: #0f1827;
+}

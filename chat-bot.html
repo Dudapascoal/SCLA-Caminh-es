@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat-Bot SCLA-Caminhões</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/chat.css">
+    <script src="js/chat.js" defer></script>
+</head>
+
+<body>
+
+<div class="chat-container">
+    <header class="header">
+        <img src="img/SCLA1.png" alt="Logo da SCLA" class="header-logo">
+        SCLA-Caminhões
+    </header>
+    <div class="chat-box" id="chatBox">
+        <!-- Mensagens serão adicionadas aqui dinamicamente -->
+        <div class="bot-message message">Olá, Como posso ajudar você hoje?</div>
+    </div>
+    <div class="input-container">
+        <input type="text" id="userInput" placeholder="Digite sua mensagem: " onkeydown="checkEnter(event)">
+        <button onclick="sendMessage()">Enviar</button>
+    </div>
+</div>
+
+    <script>
+        // Função para enviar a mensagem
+        function sendMessage() {
+            var input = document.getElementById("userInput");
+            var message = input.value.trim();
+
+            if (message) {
+                var chatBox = document.getElementById("chatBox");
+                var userMessage = document.createElement("div");
+                userMessage.classList.add("user-message", "message");
+                userMessage.textContent = message;
+                chatBox.appendChild(userMessage);
+
+                // Limpar o campo de entrada
+                input.value = '';
+                input.focus();
+
+                // Aqui você pode adicionar uma resposta automática do bot, por exemplo:
+                var botMessage = document.createElement("div");
+                botMessage.classList.add("bot-message", "message");
+                botMessage.textContent = "Esta é uma resposta automática do bot.";
+                chatBox.appendChild(botMessage);
+
+                // Rolagem até o final
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }
+        }
+
+        // Função para verificar se a tecla pressionada foi o "Enter"
+        function checkEnter(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCLA-Caminhões</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <link rel="stylesheet" href="css/carrinho.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="img/SCLA.png" alt="Logo Tênis">
+            </div>
+            <div class="subtitulo-logo">
+                <h1>SCLA <span>Caminhões</span></h1>
+                <p>Fábrica de Caminhões</p>
+            </div>
+            <div class="menu">
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="quem-somos.html">Quem somos</a></li>
+                        <li><a href="compras.html">Peças</a></li>
+                        <li><a href="calcular_frete.html">Calcular Frete</a></li>
+                        <li><a href="login.html"><i class="fa fa-user"></i></a></li>
+                        <li><a href="carrinho.html"><i class="fa fa-shopping-cart"></i></a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <br><br><br><br>
+
+    <div class="carrinho-container">
+        <div class="itens-carrinho">
+            <h1>Carrinho de Compras</h1>
+            <div id="lista-carrinho"></div>
+        </div>
+        <div class="resumo-pedido">
+            <h2>Resumo do Pedido</h2>
+            <p>Subtotal <span id="subtotal">R$ 0,00</span></p>
+            <label for="frete">Insira o seu frete:</label>
+            <input type="number" id="frete" min="0" step="0.01" value="0" placeholder="R$ 0,00">
+            <p class="total">Total <span id="total">R$ 0,00</span></p>
+            <button class="botao-finalizar">Finalizar Compra</button>
+            <a href="compras.html" class="continuar-comprando">Continuar Comprando</a>
+        </div>
+    </div>
+
+
+
+
+    <!-- Modal de compra -->
+    <div id="modal-compra" class="modal">
+        <div class="modal-content">
+            <span class="fechar">×</span>
+            <h2>Finalizar Compra</h2>
+            <form id="form-compra">
+                <label for="nome">Nome Completo:</label>
+                <input type="text" id="nome" name="nome" required />
+
+                <label for="cpf">CPF:</label>
+                <input type="text" id="cpf" name="cpf" required />
+
+                <label for="curso-tecnico">Você representa uma escola técnica?</label>
+                <select id="curso-tecnico" name="curso-tecnico" required>
+                    <option value="">Selecione</option>
+                    <option value="sim">Sim</option>
+                    <option value="nao">Não</option>
+                </select>
+
+                <label for="pagamento">Forma de Pagamento:</label>
+                <select id="pagamento" name="pagamento" required>
+                    <option value="">Selecione</option>
+                    <option value="pix">Pix</option>
+                    <option value="mastercard">Mastercard</option>
+                    <option value="visa">Visa</option>
+                    <option value="boleto">Boleto Bancário</option>
+                </select>
+
+                <p id="preco-final" style="font-weight:bold; margin-top: 10px;"></p>
+
+                <button type="submit">Confirmar Compra</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section about">
+                <h2>Sobre</h2>
+                <p>A SCLA (Fábrica de caminhões) atende mais de 10 países diferentes promovendo a entrega de caminhões
+                    altamente automatizados, com garantias estendidas e de qualidade.</p>
+            </div>
+            <div class="footer-section links">
+                <h2>Links Úteis</h2>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="quem-somos.html">Quem somos</a></li>
+                    <li><a href="compras.html">Peças</a></li>
+                    <li><a href="calcular_frete.html">Calcular Frete</a></li>
+                    <li><a href="carrinho.html">Carrinho</a></li>
+                </ul>
+            </div>
+            <div class="footer-section social">
+                <h2>Redes Sociais</h2>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/"><img src="img/instagram.jpg" alt="Instagram"></a>
+                    <a href="https://br.linkedin.com/?mcid=6821526239111716925&src=go-pa&trk=sem-ga_campid.12619604099_asid.149519181115_crid.725790844702_kw.linkedin_d.c_tid.kwd-148086543_n.g_mt.e_geo.9216076&cid=&gad_source=1&gad_campaignid=12619604099&gbraid=0AAAAABhL5JPFVjQqd8O_7jbgLpekta6y7&gclid=CjwKCAjw56DBBhAkEiwAaFsG-rH-AzF8qBW9n83s0pchYnxtY4U-4tSynl6f8994kU50ZFZCHfqs1hoCLgMQAvD_BwE&gclsrc=aw.ds"><img src="img/linkedin.jpg" alt="GitHub"></a>
+                    <a href="https://www.whatsapp.com/?lang=pt_BR"><img src="img/wtt.jpg" alt="GitHub"></a>
+                    <a href="https://maps.app.goo.gl/D2uzaBE5hAJAMyey7"><img src="img/maps.jpg" alt="GitHub"></a>
+                    <a href="https://br.pinterest.com/"><img src="img/pinterest.jpg" alt="GitHub"></a>
+                </div>
+                <br>
+                <div class="footer-col">
+                    <h3>Newsletter</h3>
+                    <p>Assine nossa newsletter para receber ofertas exclusivas.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Seu Email" required>
+                        <button><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 SCLA / Desenvolvido por Maria Eduarda Moreira Pascoal | O caminho é longo, mas com a gente, você
+            chega mais rápido.
+        </div>
+    </footer>
+
+
+    <script src="js/carrinho.js"></script>
+    <script src="js/compras.js"></script>
+</body>
+
+</html>

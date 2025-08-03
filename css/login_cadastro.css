@@ -1,0 +1,152 @@
+* {
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #000000, #1A2942,#28b097);
+    width: 100%;
+    height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+}
+
+.container {
+    background: rgb(0, 0, 0, 0.1);
+    width: 320px;
+    padding: 24px;
+    border-radius: 16px;
+    border: solid 5px rgb(255, 255, 255, 0.1);
+    backdrop-filter: blur(25px);
+    box-shadow: 0px 0px 30px 20px rgb(0, 0, 0, 0.1);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.login-title {
+    margin-bottom: 16px;
+    text-align: center;
+    color: #3effdc;
+    font-family: "Sansation", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+}
+
+.input-box {
+    display: flex;
+    width: 100%;
+    position: relative;
+    margin-top: 20px;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 10px 16px 10px 38px;
+    border-radius: 99px;
+    border: solid 3px transparent;
+    background: rgb(255, 255, 255, 0.1);
+    outline: none;
+    caret-color: white;
+    color: white;
+    font-weight: 250;
+    transition: 0.25s;
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+.input-box input:focus {
+    border: solid 3px rgb(255, 255, 255, 0.25);
+}
+
+.input-box input::placeholder {
+    color: rgb(255, 255, 255, 0.75);
+}
+
+.input-box input::-ms-reveal {
+    filter: invert(100%);
+}
+
+.input-box i {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 14px;
+    color: rgb(255, 255, 255, 0.75);
+    font-size: 18px;
+    transition: 0.25s;
+}
+
+.input-box input:focus + i {
+    color: white;
+}
+
+.remember-forgot-box {
+    display: flex;
+    width: 100%;
+    margin-top: 5px;
+    justify-content: space-between;
+    color: white;
+}
+
+.remember-forgot-box h5 {
+    font-weight: normal;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+.forgot-password h4{
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+.remember-me {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.login-button {
+    background-color: #1A2942;
+    color: #3effdc;
+    border-radius: 20px;
+    border: 2px solid #3effdc;
+    width: 100px;
+    padding: 10px;
+    display: block;
+    margin: 0 auto;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    transition: all 0.3s ease; /* Suaviza a transição do efeito */
+}
+
+#link-instagram h5 {
+  color: #3effdc;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+.login-button:hover {
+    background-color: black; /* Muda a cor de fundo */
+}
+
+a {
+    text-decoration: none; /* Remove a linha embaixo do link */
+}
+h4{
+    color: plum;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: small;
+}
+h5{
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    color: aliceblue;
+}
+
+.b{
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    color: plum;
+    font-size: small;
+}
+

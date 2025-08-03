@@ -1,0 +1,214 @@
+/* Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+body {
+  background: black;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: white;
+}
+
+h1 {
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: normal;
+  color: #3effdc;
+}
+
+
+
+h3 {
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: normal;
+  color: #3effdc;
+}
+
+p {
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+/* Seção About */
+.about {
+  text-align: center;
+  padding: 60px 5%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+
+.underline {
+  height: 4px;
+  background-color: #1ec8a9;
+  margin: 20px auto;
+  width: 80px;
+  animation: lineGrow 1s ease-out forwards;
+}
+
+.auto-type {
+  font-size: 1.1em;
+  line-height: 1.8;
+  color: #ccc;
+  margin-top: 10px;
+  display: block;
+  /* Changed to block to allow wrapping */
+  width: auto;
+  max-width: 100%;
+  white-space: normal;
+  /* Allow text wrapping */
+  overflow: visible;
+  border-right: 3px solid #3effdc;
+  animation: typeWriter 4s steps(100) forwards;
+  /* Adjusted duration and steps */
+}
+
+.highlight {
+  color: #3effdc;
+  display: inline-block;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Estatísticas */
+.stats-container {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.stats-item {
+  flex: 1 1 200px;
+  min-width: 150px;
+
+}
+
+.stats-item h3 {
+  color: #fff;
+  font-size: 1.5em;
+}
+
+.highlight {
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: normal;
+  color: #3effdc;
+}
+
+/* Linha do Tempo */
+.timeline {
+  padding: 60px 5%;
+  background-color: rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.timeline-container {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.timeline-item {
+  background: #1a1a1a;
+  padding: 20px;
+  border-left: 4px solid #3effdc;
+  position: relative;
+  border-radius: 10px;
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 20px;
+  width: 20px;
+  height: 20px;
+  background: #3effdc;
+  border-radius: 50%;
+  border: 3px solid white;
+}
+
+.timeline-content img {
+  width: 100%;
+  max-width: 300px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  box-shadow: 0 0 10px #00f2fe88;
+}
+
+.timeline-content h3 {
+  margin: 10px 0;
+  color: #3effdc;
+}
+
+.timeline-content p {
+  font-size: 1em;
+  color: #ccc;
+  line-height: 1.5;
+}
+
+/* Animações */
+@keyframes typeWriter {
+  0% {
+    width: 0;
+    opacity: 1;
+  }
+
+  90% {
+    width: 100%;
+    border-right: 3px solid #3effdc;
+  }
+
+  100% {
+    width: 100%;
+    border-right: none;
+    /* Remove cursor at end */
+    opacity: 1;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .about {
+    padding: 40px 3%;
+  }
+
+  .auto-type {
+    font-size: 1em;
+    line-height: 1.6;
+  }
+
+  .stats-item {
+    flex: 1 1 100%;
+    min-width: 100px;
+  }
+
+  .about h2 {
+    font-size: 2em;
+  }
+
+  .timeline {
+    padding: 40px 3%;
+  }
+}
+
+@keyframes lineGrow {
+  0% {
+    width: 0;
+  }
+
+  100% {
+    width: 80px;
+  }
+}
+

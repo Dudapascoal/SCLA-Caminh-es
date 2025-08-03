@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Detalhes do Produto</title>
+  <link rel="stylesheet" href="css/pecas.css" />
+  <link rel="stylesheet" href="css/modal.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div class="produto-layout">
+    <div class="imagem">
+      <img id="produto-imagem" src="img/motor de caminhao.png" alt="Peça de Caminhão" />
+    </div>
+    <div class="info">
+      <h1 id="produto-nome"></h1>
+      <p class="descricao" id="produto-descricao"></p>
+      <p class="preco" id="produto-preco"></p>
+      <p id="preco-vista" style="font-weight:bold;"></p>
+
+      <label for="parcelas" style="font-weight:bold;">Parcelar em:</label>
+      <select id="parcelas" name="parcelas" style="margin-bottom:10px;">
+        <option value="1">1x (à vista)</option>
+        <option value="2">2x</option>
+        <option value="3">3x</option>
+        <option value="4">4x</option>
+        <option value="5">5x</option>
+        <option value="6">6x</option>
+        <option value="7">7x</option>
+        <option value="8">8x</option>
+        <option value="9">9x</option>
+        <option value="10">10x</option>
+        <option value="11">11x</option>
+        <option value="12">12x</option>
+      </select>
+
+      <p id="valor-parcela" style="color: #3effdc; font-weight:bold;"></p>
+
+      <div class="acoes">
+        <input type="number" id="quantidade" value="1" min="1" />
+        <button id="btn-adicionar">Adicionar</button>
+        <button id="btn-comprar">Comprar</button>
+      </div>
+
+      <div class="formas-pagamento">
+        <h4>Formas de Pagamento:</h4>
+        <ul>
+          <li><i class="fa-brands fa-pix"></i> Pix</li>
+          <li><i class="fa-brands fa-cc-mastercard"></i> Mastercard</li>
+          <li><i class="fa-brands fa-cc-visa"></i> Visa</li>
+          <li><i class="fa-solid fa-barcode"></i> Boleto Bancário</li>
+        </ul>
+      </div>
+
+      <nav class="breadcrumb">
+        <a href="index.html">Início</a> > <a href="#">Produtos</a> >
+        <span id="breadcrumb-nome"></span>
+      </nav>
+
+      <div class="avaliacao">
+        <span class="estrelas">★★★★☆</span>
+        <span class="texto-avaliacao">4.0 (82 avaliações)</span>
+      </div>
+
+      <div class="garantia-entrega">
+        <div class="item">
+          <i class="fa-solid fa-truck-fast"></i>
+          <p>Entrega rápida e segura</p>
+        </div>
+        <div class="item">
+          <i class="fa fa-shield-alt"></i>
+          <p>Garantia de 6 meses</p>
+        </div>
+        <div class="item">
+          <i class="fa-solid fa-rotate"></i>
+          <p>Devolução em até 7 dias</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="faixa-relacionados">
+    <h2>Veja também</h2>
+    <div class="relacionados-container">
+      <div class="card">
+        <img src="img/suspensao independente.png" alt="Suspensão Independente" />
+        <div class="card-content">
+          <h3>Suspensão Independente</h3>
+          <p>R$ 844,00</p>
+          <a href="compras.html"><button>Visitar</button></a>
+        </div>
+      </div>
+      <div class="card">
+        <img src="img/Paccar MX-13.png" alt="Paccar MX-13" />
+        <div class="card-content">
+          <h3>Paccar MX-13</h3>
+          <p>R$ 300,00</p>
+          <a href="compras.html"><button>Visitar</button></a>
+        </div>
+      </div>
+      <div class="card">
+        <img src="img/farol de laser.png" alt="Farol de Laser" />
+        <div class="card-content">
+          <h3>Farol de Laser</h3>
+          <p>R$ 141,00</p>
+          <a href="compras.html"><button>Visitar</button></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal de compra -->
+  <div id="modal-compra" class="modal">
+    <div class="modal-content">
+      <span class="fechar">x</span>
+      <h2>Finalizar Compra</h2>
+      <form id="form-compra">
+        <label for="nome">Nome Completo:</label>
+        <input type="text" id="nome" name="nome" required />
+
+        <label for="cpf">CPF:</label>
+        <input type="text" id="cpf" name="cpf" required />
+
+        <label for="curso-tecnico">Você representa uma escola técnica?</label>
+        <select id="curso-tecnico" name="curso-tecnico" required>
+          <option value="">Selecione</option>
+          <option value="sim">Sim</option>
+          <option value="nao">Não</option>
+        </select>
+
+        <label for="pagamento">Forma de Pagamento:</label>
+        <select id="pagamento" name="pagamento" required>
+          <option value="">Selecione</option>
+          <option value="pix">Pix</option>
+          <option value="mastercard">Mastercard</option>
+          <option value="visa">Visa</option>
+          <option value="boleto">Boleto Bancário</option>
+        </select>
+
+        <p id="preco-final" style="font-weight:bold; margin-top: 10px;"></p>
+
+        <button type="submit">Confirmar Compra</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const produtos = {
+      ix3: {
+        nome: "Motor IX3",
+        imagem: "img/motor de caminhao.png",
+        descricao: "É equipado com um motor elétrico síncrono de última geração, parte da quinta geração da tecnologia IX3 eDrive. Ele representa a fusão entre desempenho esportivo, eficiência energética e condução sem emissões.",
+        preco: "R$ 350,00"
+      },
+      om457: {
+        nome: "Motor OM457",
+        imagem: "img/MOTOR om457.png",
+        descricao: "Reconhecido por sua robustez e confiabilidade, ele entrega alto torque em baixas rotações, o que garante bom desempenho mesmo em condições severas de carga",
+        preco: "R$ 250,00"
+      },
+      mx13: {
+        nome: "Paccar MX-13",
+        imagem: "img/Paccar MX-13.png",
+        descricao: "O motor PACCAR MX-13 é um motor diesel de 12,9 litros, desenvolvido para aplicações em caminhões pesados de longa distância, como os das marcas DAF e Kenworth. Com potências que variam entre 405 e 510 cv e torque elevado (até 2.500 Nm), o MX-13 é conhecido por sua eficiência no consumo de combustível, funcionamento suave e baixa emissão de poluentes, graças a tecnologias como injeção common rail, turbo de geometria variável e sistema SCR.",
+        preco: "R$ 300,00"
+      },
+      mand26: {
+        nome: "MAND26",
+        imagem: "img/MAND26.PNG",
+        descricao: "O motor MAN D26 é um motor diesel de 12,4 litros desenvolvido para aplicações pesadas, especialmente em caminhões de longa distância e veículos comerciais robustos. Com potências que variam geralmente entre 420 e 520 cv, o D26 é reconhecido por sua alta eficiência de combustível.",
+        preco: "R$ 220,00"
+      },
+      volvod13: {
+        nome: "Volvo D13",
+        imagem: "img/MOTOR VOLVO D13.png",
+        descricao: "Com potências que variam de 420 a 540 cv, ele combina força, eficiência e tecnologia de ponta para oferecer excelente desempenho nas estradas. Equipado com turbo de geometria variável, sistema de injeção eletrônica e controle avançado de emissões",
+        preco: "R$ 450,00"
+      },
+      iveco13: {
+        nome: "IVECO 13",
+        imagem: "img/iveco cursor 13.png",
+        descricao: "O motor Iveco Cursor 13 é um motor diesel de 12,9 litros desenvolvido para veículos pesados, como caminhões extrapesados e ônibus de longa distância. Reconhecido por sua robustez e confiabilidade, ele oferece potências entre 480 e 570 cv, com alto torque disponível em baixas rotações, garantindo excelente desempenho mesmo em condições severas de carga.",
+        preco: "R$ 480,00"
+      },
+      motorisx: {
+        nome: "Motor ISX",
+        imagem: "img/motor cummins ISX.png",
+        descricao: "Com até 600 cv de potência e alto torque, é conhecido por sua força, durabilidade e tecnologia avançada de controle de emissões. Ele utiliza sistemas como injeção eletrônica de alta pressão",
+        preco: "R$ 430,00"
+      },
+      mand38: {
+        nome: "MAN D38",
+        imagem: "img/MAN D38.png",
+        descricao: "Tecnologia de ponta e segurança para transportes pesados.",
+        preco: "R$ 265,00"
+      },
+      retroaux: {
+        nome: "Retrovisor Auxiliar",
+        imagem: "img/retrovisor auxiliar de manobra.png",
+        descricao: "O retrovisor auxiliar é um componente essencial em veículos de grande porte, como caminhões e ônibus, projetado para ampliar o campo de visão do motorista e minimizar os pontos cegos, especialmente nas laterais e áreas próximas ao veículo. Geralmente instalado em conjunto com os retrovisores principais, ele auxilia em manobras como ultrapassagens, curvas fechadas e estacionamento, proporcionando mais segurança para o condutor e para os demais usuários da via",
+        preco: "R$ 520,00"
+      },
+      espelhofront: {
+        nome: "Espelho Frontal",
+        imagem: "img/espelho frontal.png",
+        descricao: "O espelho frontal é um retrovisor instalado na parte dianteira superior dos veículos de grande porte, como caminhões e ônibus, com a função de eliminar o ponto cego logo à frente do para-choque. Esse componente é especialmente importante em áreas urbanas, onde há maior circulação de pedestres, ciclistas e obstáculos baixos que ficam fora do campo de visão dos retrovisores laterais.",
+        preco: "R$ 460,00"
+      },
+      convexo: {
+        nome: "Retrovisor Convexo",
+        imagem: "img/retrovisor convexo.png",
+        descricao: "O retrovisor convexo é um tipo de espelho automotivo com superfície curva voltada para fora, projetado para ampliar o campo de visão do motorista. Por conta dessa curvatura, ele permite enxergar uma área maior ao redor do veículo, especialmente nas laterais, sendo extremamente útil para detectar veículos, pedestres ou obstáculos em pontos cegos.",
+        preco: "R$ 487,00"
+      },
+      curva: {
+        nome: "Retrovisor de Curva",
+        imagem: "img/retrovisor de curva.png",
+        descricao: "O retrovisor de curvas é um espelho auxiliar especialmente projetado para ampliar o campo de visão lateral e traseiro durante manobras em curvas, principalmente em veículos grandes como caminhões e ônibus. Ele ajuda o motorista a visualizar melhor áreas que normalmente ficam fora do alcance dos retrovisores convencionais, reduzindo pontos cegos e possibilitando maior controle e segurança ao realizar curvas, mudanças de faixa e ultrapassagens.",
+        preco: "R$ 345,00"
+      },
+      panoramico: {
+        nome: "Espelho Panorâmico",
+        imagem: "img/espelho panoramico.png",
+        descricao: "O espelho panorâmico é um acessório automotivo projetado com uma curvatura especial que amplia significativamente o campo de visão do motorista, permitindo enxergar áreas laterais e traseiras que normalmente ficariam ocultas pelos espelhos convencionais. Ele pode ser instalado como um retrovisor interno ou como um espelho adicional sobre os retrovisores externos.",
+        preco: "R$ 390,00"
+      },
+      capo: {
+        nome: "Espelho de Capô",
+        imagem: "img/espelho de capo.png",
+        descricao: "O espelho de capô é um acessório automotivo instalado sobre o capô do veículo, geralmente próximo ao para-lama dianteiro do lado do passageiro. Sua principal função é ampliar o campo de visão do motorista, permitindo que ele enxergue áreas que normalmente ficariam fora do alcance dos espelhos retrovisores convencionais, especialmente os pontos cegos na parte frontal e lateral baixa do carro.",
+        preco: "R$ 410,00"
+      },
+      basculante: {
+        nome: "Retrovisor Basculante",
+        imagem: "img/retrovisor basculante.png",
+        descricao: "O retrovisor basculante é um espelho lateral automotivo projetado com um mecanismo que permite sua movimentação para frente ou para trás, seja manualmente ou por acionamento elétrico, facilitando o rebatimento quando o veículo está estacionado ou em espaços apertados. Essa funcionalidade ajuda a evitar danos causados por colisões com objetos, muros, outros veículos ou ao passar por locais estreitos.",
+        preco: "R$ 275,00"
+      },
+      antiofuscante: {
+        nome: "Retrovisor Antiofuscante",
+        imagem: "img/retrovisor antianfuscante.png",
+        descricao: "O retrovisor antiofuscante é um tipo de espelho automotivo projetado para reduzir o brilho excessivo causado pelos faróis de veículos que vêm atrás, especialmente à noite. Ele pode ser manual, com uma alavanca que altera o ângulo do espelho, ou eletrocrômico, com tecnologia automática que escurece a superfície do espelho conforme a intensidade da luz recebida",
+        preco: "R$ 220,00"
+      },
+      reversao: {
+        nome: "Farol de Reversão",
+        imagem: "img/farol de reversao.png",
+        descricao: "O farol de reversão, também conhecido como luz de ré, é um componente do sistema de iluminação traseira do veículo que é automaticamente acionado quando a marcha à ré é engatada. Sua principal função é iluminar a área atrás do carro, facilitando manobras em marcha ré, especialmente em locais com pouca visibilidade. Além disso, serve como sinal de advertência para pedestres e outros motoristas de que o veículo está prestes a se movimentar para trás, contribuindo para a segurança nas manobras.",
+        preco: "R$ 530,00"
+      },
+      superior: {
+        nome: "Farol Superior",
+        imagem: "img/farol superior.png",
+        descricao: "O farol superior é uma luz auxiliar instalada no teto ou na parte superior do veículo, geralmente em SUVs, caminhonetes e veículos off-road, projetada para proporcionar maior iluminação em ambientes com baixa visibilidade, como estradas rurais, trilhas, neblina ou condições climáticas adversas. Ele complementa os faróis principais, ampliando o alcance e o campo de visão do motorista, o que melhora significativamente a segurança durante a condução em locais escuros ou de difícil acesso.",
+        preco: "R$ 690,00"
+      },
+      gabarito: {
+        nome: "Faróis de Gabarito",
+        imagem: "img/farois de gabarito.png",
+        descricao: "Os faróis de gabarito são luzes auxiliares instaladas nas extremidades do veículo, geralmente em caminhões, ônibus e veículos de grande porte, com a função de indicar suas dimensões, especialmente a largura e altura. Essas luzes ajudam outros motoristas a perceberem o tamanho do veículo durante a noite ou em condições de baixa visibilidade, prevenindo acidentes e facilitando a circulação em vias estreitas ou com tráfego intenso.",
+        preco: "R$ 310,00"
+      },
+      xenon: {
+        nome: "Faróis de Xenon",
+        imagem: "img/farois de xenon.png",
+        descricao: "Os faróis de xenon, também conhecidos como faróis de descarga de alta intensidade (HID), utilizam gás xenônio para produzir uma luz muito mais brilhante e branca do que os faróis halógenos tradicionais. Essa tecnologia proporciona melhor visibilidade noturna, maior alcance e maior eficiência energética, além de um aspecto moderno ao veículo.",
+        preco: "R$ 350,00"
+      },
+      halogeno: {
+        nome: "Farol Halógeno",
+        imagem: "img/Farol Halógeno.png",
+        descricao: "Os faróis halógenos são o tipo mais comum de iluminação automotiva, utilizando lâmpadas que combinam um filamento de tungstênio com gás halogênio dentro de um bulbo de vidro. Essa combinação aumenta a durabilidade e a intensidade da luz em relação às lâmpadas incandescentes tradicionais. Os faróis halógenos emitem uma luz amarelada, que oferece boa visibilidade em condições normais de condução, além de serem mais acessíveis e fáceis de substituir.",
+        preco: "R$ 310,00"
+      },
+      angel: {
+        nome: "Farol Angel Eyes",
+        imagem: "img/Faróis Angel Eyes.png",
+        descricao: "Os faróis Angel Eyes são um tipo de iluminação automotiva caracterizada por anéis luminosos circulares que envolvem as lentes principais do farol. Popularizados por marcas de luxo, como a BMW, esses anéis funcionam como luzes diurnas ou luzes de posição, oferecendo não apenas um visual moderno e sofisticado ao veículo, mas também melhorando sua visibilidade para outros motoristas durante o dia.",
+        preco: "R$ 178,00"
+      },
+      freio: {
+        nome: "Luz de Freio",
+        imagem: "img/luz de freio.png",
+        descricao: "A luz de freio é uma sinalização luminosa localizada na parte traseira do veículo que se acende automaticamente quando o motorista pressiona o pedal do freio. Sua função principal é alertar os condutores e pedestres que o veículo está diminuindo a velocidade ou parando, contribuindo para a segurança no trânsito e ajudando a evitar colisões traseiras. As luzes de freio geralmente são vermelhas e possuem alta intensidade para garantir visibilidade mesmo em condições adversas, como chuva, neblina ou em alta velocidade.",
+        preco: "R$ 200,00"
+      },
+      patio: {
+        nome: "Luz de Pátio",
+        imagem: "img/luz de patio.png",
+        descricao: "A luz de pátio é uma luz auxiliar instalada na parte traseira do veículo que se acende automaticamente quando o carro está estacionado ou parado, especialmente em locais escuros ou com pouca iluminação. Sua função principal é aumentar a visibilidade do veículo para outros motoristas e pedestres, prevenindo acidentes e facilitando a localização do carro em ambientes com baixa luminosidade.",
+        preco: "R$ 345,00"
+      },
+      laser: {
+        nome: "Luz de Laser",
+        imagem: "img/farol de laser.png",
+        descricao: "Os faróis de laser são uma tecnologia avançada de iluminação automotiva que utiliza feixes de laser para gerar uma luz extremamente intensa e concentrada, capaz de iluminar distâncias muito maiores do que os faróis tradicionais de LED ou xenon. Esses faróis funcionam convertendo a luz laser em luz visível por meio de um fósforo, resultando em um feixe potente, claro e com alto alcance, ideal para melhorar a visibilidade em rodovias e condições noturnas desafiadoras.",
+        preco: "R$ 141,00"
+      },
+      emergencia: {
+        nome: "Luz de Emergência",
+        imagem: "img/luz de emergencia.png",
+        descricao: "Os faróis de laser de emergência são sistemas de iluminação de alta intensidade usados em veículos de socorro, resgate e segurança para sinalizar situações críticas e alertar outros motoristas com um feixe luminoso potente e visível a longa distância. Essa tecnologia permite uma sinalização eficaz em ambientes adversos e em condições de baixa visibilidade, garantindo que o veículo de emergência seja facilmente identificado e tenha prioridade no trânsito.",
+        preco: "R$ 650,00"
+      },
+      molas: {
+        nome: "Feixe de Molas",
+        imagem: "img/Suspensao feixe de molas.png",
+        descricao: "O feixe de molas, também conhecido como mola laminada ou mola de lâminas, é um componente da suspensão veicular composto por várias lâminas de aço sobrepostas e curvadas, que trabalham juntas para absorver os impactos das irregularidades do terreno e suportar o peso do veículo. Muito utilizado em caminhões, ônibus, caminhonetes e alguns carros antigos, esse sistema oferece robustez e durabilidade, garantindo estabilidade e conforto durante a condução.",
+        preco: "R$ 403,00"
+      },
+      ar: {
+        nome: "Suspensão de Ar",
+        imagem: "img/suspensao de ar.png",
+        descricao: "A suspensão de ar é um sistema de suspensão veicular que utiliza bolsas de ar infláveis, controladas eletronicamente ou por válvulas, para substituir as molas tradicionais. Esse sistema permite ajustar automaticamente a altura do veículo, proporcionando maior conforto ao absorver irregularidades do terreno, além de melhorar a estabilidade e o desempenho, especialmente em diferentes condições de carga e tipos de estrada.",
+        preco: "R$ 514,00"
+      },
+      mista: {
+        nome: "Suspensão Mista",
+        imagem: "img/suspensao mista.png",
+        descricao: "A suspensão mista é um sistema que combina diferentes tipos de molas, geralmente molas helicoidais na dianteira e feixes de molas na traseira, para aproveitar as vantagens de cada tecnologia e proporcionar um equilíbrio entre conforto, estabilidade e capacidade de carga. Essa configuração é comum em veículos comerciais leves, caminhonetes e SUVs, pois oferece uma condução mais confortável na parte frontal e maior resistência e suporte na traseira para cargas mais pesadas.",
+        preco: "R$ 844,00"
+      },
+      independente: {
+        nome: "Suspensão Independente",
+        imagem: "img/suspensao independente.png",
+        descricao: "A suspensão independente é um sistema em que cada roda de um mesmo eixo pode se movimentar de forma isolada, sem interferir diretamente na outra, o que proporciona maior absorção dos impactos causados pelas irregularidades do terreno. Isso resulta em um melhor conforto para os ocupantes do veículo, além de aumentar a estabilidade e a dirigibilidade, especialmente em curvas e em velocidades mais altas.",
+        preco: "R$ 844,00"
+      },
+      eixo: {
+        nome: "Suspensão de Eixo Rígido",
+        imagem: "img/eixo rigido.png",
+        descricao: "A suspensão de eixo rígido é um sistema em que as rodas de um mesmo eixo são unidas por uma barra fixa, fazendo com que se movam juntas diante das irregularidades do terreno. Essa configuração oferece grande resistência e durabilidade, sendo muito utilizada em veículos pesados, caminhões e utilitários off-road devido à sua robustez e capacidade de suportar cargas elevadas.",
+        preco: "R$ 844,00"
+      },
+      hidro: {
+        nome: "Suspensão Hidropneumática",
+        imagem: "img/suspensao hidropneumatica.png",
+        descricao: "A suspensão hidropneumática é um sistema avançado que combina fluido hidráulico e gás pressurizado para absorver impactos e ajustar automaticamente a altura do veículo conforme as condições da estrada e a carga transportada. Esse sistema oferece excelente conforto ao motorista e passageiros, garantindo uma condução suave mesmo em terrenos irregulares, além de melhorar a estabilidade e o desempenho do veículo.",
+        preco: "R$ 844,00"
+      },
+      torsao: {
+        nome: "Suspensão de Torsão",
+        imagem: "img/suspensao de torsao.png",
+        descricao: "A suspensão de torção é um sistema que utiliza uma barra metálica rígida, chamada barra de torção, que se deforma ao torcer para absorver os impactos das irregularidades do terreno. Essa torção da barra funciona como uma mola, proporcionando elasticidade e suporte ao veículo. É um tipo de suspensão simples, compacta e durável, bastante utilizada em veículos comerciais e em algumas configurações de automóveis, especialmente na suspensão traseira.",
+        preco: "R$ 522,00"
+      },
+      balanço: {
+        nome: "Suspensão de Balanço",
+        imagem: "img/suspensao de balanço.png",
+        descricao: "A suspensão de balanço é um sistema que utiliza braços articulados, chamados braços de balanço, ligados ao chassi do veículo e às rodas, permitindo que as rodas se movam verticalmente para absorver irregularidades do terreno. Esse tipo de suspensão oferece uma boa combinação entre conforto e estabilidade, sendo comum em veículos off-road, caminhões e alguns automóveis, especialmente na traseira.",
+        preco: "R$ 624,00"
+      },
+      mac: {
+        nome: "Suspensão de MacPherson",
+        imagem: "img/suspensao macpherson.png",
+        descricao: "A suspensão MacPherson é um dos tipos mais comuns de suspensão dianteira usados em veículos automotores, especialmente em carros de passeio. Ela consiste basicamente em um conjunto formado por um amortecedor hidráulico telescópico integrado a uma mola helicoidal, que fica ligado diretamente ao cubo da roda e à carroceria do veículo. Esse sistema permite que cada roda se mova de forma independente, melhorando o conforto e a estabilidade ao absorver impactos das irregularidades do terreno.",
+        preco: "R$ 400,00"
+      },
+      bolsa: {
+        nome: "Suspensão de Quatro Bolsas",
+        imagem: "img/suspensao de quatro bolsas.png",
+        descricao: "A suspensão de quatro bolsas, também conhecida como suspensão pneumática, é um sistema que utiliza quatro bolsas de ar independentes — uma para cada roda — que substituem as molas tradicionais. Essas bolsas são infladas ou esvaziadas automaticamente por um sistema de controle eletrônico, permitindo o ajuste da altura do veículo conforme a carga, o tipo de terreno ou a preferência do motorista. Esse tipo de suspensão oferece uma condução mais suave e confortável, pois o ar dentro das bolsas atua como um amortecedor flexível, absorvendo melhor os impactos e as vibrações da estrada.",
+        preco: "R$ 456,00"
+      },
+      parabolica: {
+        nome: "Suspensão Mola Parabólica",
+        imagem: "img/suspensao por mola parabólica.png",
+        descricao: "A suspensão com mola parabólica é um tipo de suspensão utilizada principalmente em veículos utilitários e comerciais leves e pesados, como caminhões e ônibus. Diferente das molas semielípticas tradicionais, que possuem várias lâminas com espessura constante empilhadas umas sobre as outras, as molas parabólicas são compostas por uma ou poucas lâminas com espessura variável ao longo do comprimento, formando um perfil parabólico",
+        preco: "R$ 980,00"
+      },
+      helicodal: {
+        nome: "Suspensão Helicodal",
+        imagem: "img/suspensao helicodal.png",
+        descricao: "A suspensão helicoidal é composta por molas em espiral de aço, que trabalham em conjunto com amortecedores para absorver os impactos do solo, melhorar o conforto ao rodar, manter a estabilidade do veículo em curvas e frenagens, além de permitir uma construção mais leve e compacta, sendo amplamente utilizada em veículos de passeio, utilitários e até em modelos esportivos por seu equilíbrio entre desempenho e suavidade.",
+        preco: "R$ 317,00"
+      },
+    };
+
+    function formatarPreco(valor) {
+      return valor.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+      });
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const id = urlParams.get("id");
+
+    if (produtos[id]) {
+      const produto = produtos[id];
+      document.getElementById("produto-nome").textContent = produto.nome;
+      document.getElementById("produto-imagem").src = produto.imagem;
+      document.getElementById("produto-imagem").alt = produto.nome;
+      document.getElementById("produto-descricao").textContent = produto.descricao;
+      document.getElementById("produto-preco").textContent = produto.preco;
+      document.getElementById("breadcrumb-nome").textContent = produto.nome;
+
+      // Preço numérico
+      const precoNum = Number(produto.preco.replace(/[R$\s\.]/g, "").replace(",", "."));
+
+      document.getElementById("preco-vista").textContent = `Preço à vista: ${formatarPreco(precoNum)}`;
+
+      const parcelasSelect = document.getElementById("parcelas");
+      const valorParcelaEl = document.getElementById("valor-parcela");
+
+      function atualizarParcela() {
+        const parcelas = parseInt(parcelasSelect.value);
+        const valorParcela = precoNum / parcelas;
+
+        if (parcelas === 1) {
+          valorParcelaEl.textContent = "";
+        } else {
+          valorParcelaEl.textContent = `Valor por parcela: ${formatarPreco(valorParcela)} (${parcelas}x sem juros)`;
+        }
+      }
+
+      parcelasSelect.addEventListener("change", atualizarParcela);
+      atualizarParcela();
+
+      // Modal e desconto
+      const modal = document.getElementById("modal-compra");
+      const btnComprar = document.getElementById("btn-comprar");
+      const btnAdicionar = document.getElementById("btn-adicionar");
+      const spanFechar = document.querySelector(".fechar");
+      const formCompra = document.getElementById("form-compra");
+      const precoFinalEl = document.getElementById("preco-final");
+      const cursoTecnicoSelect = document.getElementById("curso-tecnico");
+
+      function atualizarPrecoFinal() {
+        let precoFinal = precoNum;
+        if (cursoTecnicoSelect.value === "sim") {
+          precoFinal = precoNum * 0.5;
+        }
+        precoFinalEl.textContent = `Preço final: ${formatarPreco(precoFinal)}`;
+      }
+
+      cursoTecnicoSelect.addEventListener("change", atualizarPrecoFinal);
+
+      btnComprar.onclick = () => {
+        modal.style.display = "block";
+        cursoTecnicoSelect.value = "";
+        precoFinalEl.textContent = "";
+      };
+
+      spanFechar.onclick = () => {
+        modal.style.display = "none";
+      };
+
+      window.onclick = (event) => {
+        if (event.target === modal) {
+          modal.style.display = "none";
+        }
+      };
+
+      formCompra.addEventListener("submit", (e) => {
+        e.preventDefault();
+        let precoCompra = precoNum;
+        if (cursoTecnicoSelect.value === "sim") {
+          precoCompra = precoNum * 0.5;
+        }
+        alert(`Compra confirmada! Valor final: ${formatarPreco(precoCompra)}. Obrigado por comprar conosco.`);
+        modal.style.display = "none";
+        formCompra.reset();
+      });
+
+      // Adicionar ao carrinho
+      btnAdicionar.onclick = () => {
+        const quantidade = parseInt(document.getElementById("quantidade").value);
+        if (quantidade < 1) {
+          alert("Por favor, selecione uma quantidade válida.");
+          return;
+        }
+
+        const cartItem = {
+          id: id,
+          nome: produto.nome,
+          imagem: produto.imagem,
+          preco: precoNum,
+          quantidade: quantidade,
+        };
+
+        // Obter carrinho do localStorage ou inicializar um novo
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        // Verificar se o produto já está no carrinho
+        const existingItemIndex = cart.findIndex(item => item.id === id);
+        if (existingItemIndex !== -1) {
+          // Atualizar quantidade se o produto já existe
+          cart[existingItemIndex].quantidade += quantidade;
+        } else {
+          // Adicionar novo item ao carrinho
+          cart.push(cartItem);
+        }
+
+        // Salvar carrinho no localStorage
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        alert(`${produto.nome} foi adicionado ao carrinho!`);
+        // Opcional: redirecionar para a página do carrinho
+        window.location.href = "carrinho.html";
+      };
+    } else {
+      document.querySelector(".produto-layout").innerHTML = "<p>Produto não encontrado.</p>";
+    }
+  </script>
+</body>
+
+</html>

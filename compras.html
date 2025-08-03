@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SCLA-Caminhões</title>
+
+  <!-- Fonte Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- CSS Externo -->
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="logo">
+        <img src="img/SCLA.png" alt="Logo Tênis">
+      </div>
+      <div class="subtitulo-logo">
+        <h1>SCLA <span>Caminhões</span></h1>
+        <p>Fábrica de Caminhões</p>
+      </div>
+      <div class="menu">
+        <nav>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="quem-somos.html">Quem somos</a></li>
+            <li><a href="compras.html">Peças</a></li>
+            <li><a href="calcular_frete.html">Calcular Frete</a></li>
+            <li><a href="login.html"><i class="fa fa-user"></i></a></li>
+            <li><a href="carrinho.html"><i class="fa fa-shopping-cart"></i></a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <br><br><br><br><br><br><br><br><br><br>
+
+  <!-- Carrossel Tradicional -->
+  <div class="carrossel" id="home">
+    <div class="slides">
+      <input type="radio" name="slide" id="slide1" checked>
+      <input type="radio" name="slide" id="slide2">
+      <input type="radio" name="slide" id="slide3">
+
+      <div class="slide"><img src="img/1.jpg" alt="Slide 1"></div>
+      <div class="slide"><img src="img/banner 2.jpg" alt="Slide 2"></div>
+      <div class="slide"><img src="img/banner 3.jpg" alt="Slide 3"></div>
+
+      <div class="navigation">
+        <label for="slide1" class="dot"></label>
+        <label for="slide2" class="dot"></label>
+        <label for="slide3" class="dot"></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Carrossel 3D Swiper -->
+  <section class="carrossel-3d">
+    <h2>Modelos de Caminhões SCLA</h2>
+    <div class="swiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide"><img src="img/caminhao 1.png" alt="Caminhão 1"></div>
+        <div class="swiper-slide"><img src="img/caminhao 2.png" alt="Caminhão 2"></div>
+        <div class="swiper-slide"><img src="img/caminhao 3.png" alt="Caminhão 3"></div>
+        <div class="swiper-slide"><img src="img/caminhao 4.png" alt="Caminhão 4"></div>
+        <div class="swiper-slide"><img src="img/caminhao 5.png" alt="Caminhão 5"></div>
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </section>
+
+  <!-- Seção de Produtos -->
+  <section class="produtos" id="produtos">
+    <h2>Produtos</h2>
+
+    <!-- Filtro de categorias -->
+    <div class="filtro-produtos">
+      <button class="filtro-btn ativo" data-filtro="todos">Todos</button>
+      <button class="filtro-btn" data-filtro="motor">Motor</button>
+      <button class="filtro-btn" data-filtro="retrovisor">Retrovisor</button>
+      <button class="filtro-btn" data-filtro="farois">Faróis</button>
+      <button class="filtro-btn" data-filtro="suspensao">Suspensão</button>
+    </div>
+
+    <!-- Cards de produtos -->
+    <div class="card-container">
+
+      <!-- Motor -->
+      <div class="card motor">
+        <img src="img/motor de caminhao.png" alt="Motor IX3">
+        <div class="card-content">
+          <h3>Motor IX3</h3>
+          <p>O motor do iX3 é totalmente elétrico,oferecendo desempenho esportivo e zero emissões.</p>
+          <button onclick="verProduto('ix3')">Comprar</button>
+        </div>
+      </div>
+
+      <div class="card motor">
+        <img src="img/MOTOR om457.png" alt="Motor OM457">
+        <div class="card-content">
+          <h3>Motor OM457</h3>
+          <p>É um motor diesel robusto de 6 cilindros em linha, amplamente utilizado em caminhões e ônibus</p>
+          <button onclick="verProduto('om457')">Comprar</button>
+        </div>
+      </div>
+
+      <div class="card motor">
+        <img src="img/motor cummins ISX.png" alt="Motor Cummins ISX">
+        <div class="card-content">
+          <h3>Motor Cummins ISX</h3>
+          <p>O motor Cummins ISX é um motor diesel de alta potência, ideal para aplicações rodoviárias</p>
+          <button onclick="verProduto('motorisx')">Comprar</button>
+        </div>
+      </div>
+
+      <div class="card motor">
+        <img src="img/MOTOR VOLVO D13.png" alt="Motor Volvo D13">
+        <div class="card-content">
+          <h3>Motor Volvo D13</h3>
+          <p>O motor Volvo D13 é um motor diesel de 13 litros, projetado para oferecer alto desempenho</p>
+          <button onclick="verProduto('volvod13')">Comprar</button>
+        </div>
+      </div>
+
+      <div class="card motor">
+        <img src="img/MAND26.png" alt="Motor MAND 26">
+        <div class="card-content">
+          <h3>Motor MAND 26</h3>
+          <p>O motor MAN D26 é um motor diesel de alta performance, projetado para veículos pesados</p>
+          <button onclick="verProduto('mand26')">Comprar</button>
+        </div>
+      </div>
+
+      <div class="card motor">
+        <img src="img/iveco cursor 13.png" alt="IVECO 13">
+        <div class="card-content">
+          <h3>IVECO 13</h3>
+          <p>O motor Iveco Cursor 13 é um motor diesel potente e eficiente, projetado para aplicações pesadas.</p>
+          <button onclick="verProduto('iveco13')">Comprar</button>
+        </div>
+      </div>
+
+      <div class="card motor">
+        <img src="img/Paccar MX-13.png" alt="Disco de Freio">
+        <div class="card-content">
+          <h3>Motor Paccar MX-13</h3>
+          <p>O motor PACCAR MX-13 é um motor diesel de alto desempenho, projetado para caminhões pesados</p>
+          <button onclick="verProduto('mx13')">Comprar</button>
+        </div>
+      </div>
+
+      <div class="card motor">
+        <img src="img/MAN D38.png" alt="Mola a Ar">
+        <div class="card-content">
+          <h3>MAN D38</h3>
+          <p>O motor MAN D38 é um motor diesel de alto desempenho para caminhões extrapesados.</p>
+          <button onclick="verProduto('mand38')">Comprar</button>
+        </div>
+      </div>
+
+      <!-- Retrovisor -->
+      <div class="card retrovisor">
+        <img src="img/retrovisor auxiliar de manobra.png" alt="Retrovisor Auxiliar">
+        <div class="card-content">
+          <h3>Retrovisor Auxiliar</h3>
+          <p>O retrovisor auxiliar é um espelho adicional instalado em veículos grandes para ampliar o campo de visão
+          </p>
+          <button onclick="verProduto('retroaux')">Comprar</button>
+        </div>
+      </div>
+
+      <div class="card retrovisor">
+        <img src="img/espelho frontal.png" alt="Espelho Frontal">
+        <div class="card-content">
+          <h3>Espelho Frontal</h3>
+          <p>O espelho frontal é um retrovisor instalado na parte dianteira do veículo, permitindo vizualização</p>
+          <button onclick="verProduto('espelhofront')">Comprar</button>
+        </div>
+      </div>
+
+      <div class="card retrovisor">
+        <img src="img/retrovisor convexo.png" alt="Retrovisor Convexo">
+        <div class="card-content">
+          <h3>Retrovisor Convexo</h3>
+          <p>O retrovisor convexo é um espelho com superfície curva que amplia o campo de visão do motorista.</p>
+          <button onclick="verProduto('convexo')">Comprar</button>
+        </div>
+      </div>
+
+      <div class="card retrovisor">
+        <img src="img/retrovisor de curva.png" alt="Retrovisor de Curva">
+        <div class="card-content">
+          <h3>Retrovisor de Curva</h3>
+          <p>O retrovisor de curvas é um espelho auxiliar que melhora a visão lateral e traseira do motorista em curvas.
+          </p>
+          <button onclick="verProduto('curva')">Comprar</button>
+        </div>
+      </div>
+
+      <div class="card retrovisor">
+        <img src="img/espelho panoramico.png" alt="Espelho Panorâmico">
+        <div class="card-content">
+          <h3>Espelho Panorâmico</h3>
+          <p>O espelho panorâmico é um tipo de espelho automotivo curvo que amplia o campo de visão do motorista</p>
+          <button onclick="verProduto('panoramico')">Comprar</button>
+        </div>
+      </div>
+
+      <div class="card retrovisor">
+        <img src="img/espelho de capo.png" alt="Espelho de Capô">
+        <div class="card-content">
+          <h3>Espelho de Capô</h3>
+          <p>O espelho de capô é um pequeno espelho externo instalado sobre o capô do veículo</p>
+          <button onclick="verProduto('capo')">Comprar</button>
+        </div>
+      </div>
+
+      <div class="card retrovisor">
+        <img src="img/retrovisor basculante.png" alt="Retrovisor Basculante">
+        <div class="card-content">
+          <h3>Retrovisor Basculante</h3>
+          <p>O retrovisor basculante é um tipo de espelho lateral que pode ser dobrado manual ou eletronicamente</p>
+          <button onclick="verProduto('basculante')">Comprar</button>
+        </div>
+      </div>
+
+      <div class="card retrovisor">
+        <img src="img/retrovisor antianfuscante.png" alt="Retrovisor Antiofuscante">
+        <div class="card-content">
+          <h3>Retrovisor Antiofuscante</h3>
+          <p>O retrovisor antiofuscante reduz o brilho dos faróis traseiros.</p>
+          <button onclick="verProduto('antiofuscante')">Comprar</button>
+        </div>
+      </div>
+
+      <!-- Faróis -->
+      <div class="card farois">
+        <img src="img/farol de reversao.png" alt="Farol de Reversão">
+        <div class="card-content">
+          <h3>Farol de Reversão</h3>
+          <p>O farol de reversão é uma luz traseira que acende ao engatar a marcha à ré, iluminando o caminho</p>
+          <button onclick="verProduto('reversao')">Comprar</button>
+        </div>
+      </div>
+
+      <div class="card farois">
+        <img src="img/farol superior.png" alt="Farol Superior">
+        <div class="card-content">
+          <h3>Farol Superior</h3>
+          <p>O farol superior é uma luz auxiliar posicionada no teto do veículo para melhorar a visibilidade em
+            situações.</p>
+          <button onclick="verProduto('superior')">Comprar</button>
+        </div>
+      </div>
+
+      <div class="card farois">
+        <img src="img/farois de gabarito.png" alt="Faróis de Gabarito">
+        <div class="card-content">
+          <h3>Faróis de Gabarito</h3>
+          <p>Os faróis de gabarito são luzes auxiliares que indicam a largura e dimensões do veículo</p>
+          <button onclick="verProduto('gabarito')">Comprar</button>
+        </div>
+      </div>
+
+      <div class="card farois">
+        <img src="img/farois de xenon.png" alt="Faróis de Gabarito">
+        <div class="card-content">
+          <h3>Faróis de Xenon</h3>
+          <p>Os faróis de xenon são luzes automotivas de alta intensidade que oferecem iluminação mais clara</p>
+          <button onclick="verProduto('xenon')">Comprar</button>
+        </div>
+      </div>
+
+      <div class="card farois">
+        <img src="img/Farol Halógeno.png" alt="Faróis de Gabarito">
+        <div class="card-content">
+          <h3>Farol Halógeno</h3>
+          <p>Os faróis halógenos são luzes automotivas tradicionais que utilizam filamentos e gás halogênio </p>
+          <button onclick="verProduto('halogeno')">Comprar</button>
+        </div>
+      </div>
+
+      <div class="card farois">
+        <img src="img/Faróis Angel Eyes.png" alt="Faróis de Gabarito">
+        <div class="card-content">
+          <h3>Faróis Angel Eyes</h3>
+          <p>Os faróis Angel Eyes são faróis com anéis luminosos circulares que funcionam como luzes diurnas</p>
+          <button onclick="verProduto('angel')">Comprar</button>
+        </div>
+      </div>
+
+      <div class="card farois">
+        <img src="img/luz de freio.png" alt="Faróis de Gabarito">
+        <div class="card-content">
+          <h3>Luz de Freio</h3>
+          <p>A luz de freio acende para indicar que o veículo está reduzindo a velocidade ou parando</p>
+          <button onclick="verProduto('freio')">Comprar</button>
+        </div>
+      </div>
+
+      <div class="card farois">
+        <img src="img/luz de patio.png" alt="Luz de Pátio">
+        <div class="card-content">
+          <h3>Luz de Pátio</h3>
+          <p>A luz de pátio é uma iluminação auxiliar traseira que melhora a visibilidade do veículo </p>
+          <button onclick="verProduto('patio')">Comprar</button>
+        </div>
+      </div>
+
+      <div class="card farois">
+        <img src="img/farol de laser.png" alt="Farol de Laser">
+        <div class="card-content">
+          <h3>Farol de Laser</h3>
+          <p>Os faróis de laser são luzes automotivas de alta tecnologia que oferecem alcance e brilho superiores</p>
+          <button onclick="verProduto('laser')">Comprar</button>
+        </div>
+      </div>
+
+      <div class="card farois">
+        <img src="img/luz de emergencia.png" alt="Luz de Emergência">
+        <div class="card-content">
+          <h3>Luz de Emergência</h3>
+          <p>Faróis de laser de emergência são luzes potentes usadas para sinalizar situações</p>
+          <button onclick="verProduto('emergencia')">Comprar</button>
+        </div>
+      </div>
+
+      <!-- Suspensão -->
+
+      <div class="card suspensao">
+        <img src="img/Suspensao feixe de molas.png" alt="Feixe de molas">
+        <div class="card-content">
+          <h3>Feixe de Molas</h3>
+          <p>O feixe de molas é um conjunto de molas em formato de lâminas usado na suspensão de veículos</p>
+          <button onclick="verProduto('molas')">Comprar</button>
+        </div>
+      </div>
+
+      <div class="card suspensao">
+        <img src="img/suspensao de ar.png" alt="Luz de Emergência">
+        <div class="card-content">
+          <h3>Suspensão de Ar</h3>
+          <p>A suspensão de ar utiliza bolsas infláveis para ajustar a altura e o conforto do veículo conforme a carga
+          </p>
+          <button onclick="verProduto('ar')">Comprar</button>
+        </div>
+      </div>
+
+      <div class="card suspensao">
+        <img src="img/suspensao mista.png" alt="Luz de Emergência">
+        <div class="card-content">
+          <h3>Suspensão Mista (Ar + Molas)</h3>
+          <p>A suspensão mista combina diferentes tipos de molas, como molas helicoidais e feixes de molas</p>
+          <button onclick="verProduto('mista')">Comprar</button>
+        </div>
+      </div>
+
+      <div class="card suspensao">
+        <img src="img/suspensao independente.png" alt="Luz de Emergência">
+        <div class="card-content">
+          <h3>Suspensão Independente</h3>
+          <p>A suspensão independente permite que cada roda se mova de forma autônoma, melhorando o conforto </p>
+          <button onclick="verProduto('independente')">Comprar</button>
+        </div>
+      </div>
+
+
+      <div class="card suspensao">
+        <img src="img/eixo rigido.png" alt="Luz de Emergência">
+        <div class="card-content">
+          <h3>Suspensão de Eixo Rígido</h3>
+          <p>A suspensão de eixo rígido conecta as rodas de um mesmo eixo por uma barra fixa.</p>
+          <button onclick="verProduto('eixo')">Comprar</button>
+        </div>
+      </div>
+
+
+      <div class="card suspensao">
+        <img src="img/suspensao hidropneumatica.png" alt="Luz de Emergência">
+        <div class="card-content">
+          <h3>Suspensão Hidropneumática</h3>
+          <p>A suspensão hidropneumática utiliza fluido e gás para ajustar automaticamente a altura</p>
+          <button onclick="verProduto('hidro')">Comprar</button>
+        </div>
+      </div>
+
+
+      <div class="card suspensao">
+        <img src="img/suspensao de torsao.png" alt="Luz de Emergência">
+        <div class="card-content">
+          <h3>Suspensão de Torsão</h3>
+          <p>A suspensão de torção utiliza uma barra metálica que torce para absorver impactos</p>
+          <button onclick="verProduto('torsao')">Comprar</button>
+        </div>
+      </div>
+
+      <div class="card suspensao">
+        <img src="img/suspensao de balanço.png" alt="Luz de Emergência">
+        <div class="card-content">
+          <h3>Suspensão de Balanço</h3>
+          <p>A suspensão de balanço utiliza braços articulados que permitem o movimento vertical das rodas.</p>
+          <button onclick="verProduto('balanço')">Comprar</button>
+        </div>
+      </div>
+
+      <div class="card suspensao">
+        <img src="img/suspensao macpherson.png" alt="Luz de Emergência">
+        <div class="card-content">
+          <h3>Suspensão MacPherson</h3>
+          <p>A suspensão MacPherson é um sistema de suspensão independente que utiliza um amortecedor</p>
+          <button onclick="verProduto('mac')">Comprar</button>
+        </div>
+      </div>
+
+
+      <div class="card suspensao">
+        <img src="img/suspensao de quatro bolsas.png" alt="Luz de Emergência">
+        <div class="card-content">
+          <h3>Suspensão de Quatro Bolsas</h3>
+          <p>A suspensão de quatro bolsas utiliza quatro bolsas de ar independentes </p>
+          <button onclick="verProduto('bolsa')">Comprar</button>
+        </div>
+      </div>
+
+      <div class="card suspensao">
+        <img src="img/suspensao por mola parabólica.png" alt="Luz de Emergência">
+        <div class="card-content">
+          <h3>Suspensão Mola Parabólica</h3>
+          <p>A suspensão com mola parabólica usa lâminas de aço em formato curvo </p>
+          <button onclick="verProduto('parabolica')">Comprar</button>
+        </div>
+      </div>
+
+      <div class="card suspensao">
+        <img src="img/suspensao helicodal.png" alt="Luz de Emergência">
+        <div class="card-content">
+          <h3>Suspensão Helicodal</h3>
+          <p>A suspensão helicoidal utiliza molas em formato de espiral para absorver impactos e garantir conforto</p>
+          <button onclick="verProduto('helicodal')">Comprar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section about">
+        <h2>Sobre</h2>
+        <p>A SCLA (Fábrica de caminhões) atende mais de 10 países diferentes promovendo a entrega de caminhões altamente
+          automatizados, com garantias estendidas e de qualidade.</p>
+      </div>
+      <div class="footer-section links">
+        <h2>Links Úteis</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="quem-somos.html">Quem somos</a></li>
+          <li><a href="compras.html">Peças</a></li>
+          <li><a href="calcular_frete.html">Calcular Frete</a></li>
+          <li><a href="carrinho.html">Carrinho</a></li>
+        </ul>
+      </div>
+      <div class="footer-section social">
+        <h2>Redes Sociais</h2>
+        <div class="social-links">
+          <a href="https://www.instagram.com/"><img src="img/instagram.jpg" alt="Instagram"></a>
+          <a
+            href="https://br.linkedin.com/?mcid=6821526239111716925&src=go-pa&trk=sem-ga_campid.12619604099_asid.149519181115_crid.725790844702_kw.linkedin_d.c_tid.kwd-148086543_n.g_mt.e_geo.9216076&cid=&gad_source=1&gad_campaignid=12619604099&gbraid=0AAAAABhL5JPFVjQqd8O_7jbgLpekta6y7&gclid=CjwKCAjw56DBBhAkEiwAaFsG-rH-AzF8qBW9n83s0pchYnxtY4U-4tSynl6f8994kU50ZFZCHfqs1hoCLgMQAvD_BwE&gclsrc=aw.ds"><img
+              src="img/linkedin.jpg" alt="GitHub"></a>
+          <a href="https://www.whatsapp.com/?lang=pt_BR"><img src="img/wtt.jpg" alt="GitHub"></a>
+          <a href="https://maps.app.goo.gl/D2uzaBE5hAJAMyey7"><img src="img/maps.jpg" alt="GitHub"></a>
+          <a href="https://br.pinterest.com/"><img src="img/pinterest.jpg" alt="GitHub"></a>
+        </div>
+        <br>
+        <div class="footer-col">
+          <h3>Newsletter</h3>
+          <p>Assine nossa newsletter para receber ofertas exclusivas.</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Seu Email" required>
+            <button type="submit"><i class="fas fa-paper-plane"></i></button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 SCLA / Desenvolvido por Heloise Souza Lemos | O caminho é longo, mas com a gente, você chega mais rápido.
+    </div>
+  </footer>
+
+
+
+  <!-- Swiper.js (biblioteca do carrossel 3D) -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <!-- Script JS externo -->
+  <script src="js/compras.js"></script>
+
+  <!-- Script para alertas nos botões de compra -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll('.card-content button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          alert("🎓 Estudantes de ensino técnico têm 50% de desconto!\n🛠️ Todas as peças estão pela metade do preço por serem itens paradas no estoque.");
+        });
+      });
+    });
+  </script>
+
+  <!-- Botão do Chatbot -->
+  <a href="chat-bot.html" class="chatbot-btn" id="chatbot-button" title="Fale conosco">
+    <i class="fas fa-robot"></i>
+  </a>
+</body>
+
+</html>
